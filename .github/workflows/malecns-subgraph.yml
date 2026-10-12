@@ -1,5 +1,8 @@
 name: extract-malecns-subgraph
 
+# Manual only. Automatic triggers (push, pull_request, schedule, tags) were
+# removed deliberately: this workflow runs when someone starts it from the
+# Actions tab or via the API, and at no other time.
 on:
   workflow_dispatch:
     inputs:
@@ -15,8 +18,6 @@ on:
       ladder_sizes:
         description: "Scale-ladder node budgets (comma separated); empty skips the ladder"
         default: "1000,5000,10000,25000,50000"
-  schedule:
-    - cron: "17 4 * * 1"
 
 permissions:
   contents: write

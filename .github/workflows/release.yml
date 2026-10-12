@@ -9,10 +9,10 @@ name: release
 # committed inputs.
 #
 # Nothing here creates a tag or a GitHub release. It gates one.
+# Manual only. Automatic triggers (push, pull_request, schedule, tags) were
+# removed deliberately: this workflow runs when someone starts it from the
+# Actions tab or via the API, and at no other time.
 on:
-  push:
-    tags:
-      - "v*"
   workflow_dispatch:
     inputs:
       ref:

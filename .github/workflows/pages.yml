@@ -4,9 +4,10 @@ name: pages
 # GitHub Pages.  Deliberately NOT run on pull_request: a PR must never be able
 # to publish to the live site, and the build is checked by `tests.yml` anyway
 # (tests/test_build_pages.py).
+# Manual only. Automatic triggers (push, pull_request, schedule, tags) were
+# removed deliberately: this workflow runs when someone starts it from the
+# Actions tab or via the API, and at no other time.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

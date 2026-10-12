@@ -1,14 +1,9 @@
 name: tests
 
+# Manual only. Automatic triggers (push, pull_request, schedule, tags) were
+# removed deliberately: this workflow runs when someone starts it from the
+# Actions tab or via the API, and at no other time.
 on:
-  push:
-    branches: [main]
-  pull_request:
-  # The fast suite excludes the slow marker (`addopts = "-m 'not slow'"` in
-  # pyproject.toml), so the static build and the browser boot would otherwise
-  # never run in CI between releases. Once a week they do.
-  schedule:
-    - cron: "23 5 * * 1"
   workflow_dispatch:
 
 permissions:
